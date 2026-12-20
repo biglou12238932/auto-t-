@@ -1,0 +1,21 @@
+name: Daily Discord thread
+
+on:
+  schedule:
+    # Cron uses UTC. 14:00 UTC = 9:00 AM Eastern (winter) / 10:00 AM (summer).
+    - cron: "0 14 * * *"
+  workflow_dispatch:   # adds a "Run workflow" button for manual testing
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create the thread
+        run: python post_thread.py
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
